@@ -1,0 +1,30 @@
+{"timestamp": "2026-05-09T11:46:28.364927+00:00", "event": "login_success", "user": "admin", "ip": "127.0.0.1", "role": "admin"}
+{"timestamp": "2026-05-09T11:46:47.347017+00:00", "event": "user_registered", "user": "suyashkhare", "ip": "127.0.0.1", "role": "user"}
+{"timestamp": "2026-05-09T11:47:08.110953+00:00", "event": "login_failed", "user": "suyashkharee@gmail.com", "ip": "127.0.0.1", "reason": "bad_credentials"}
+{"timestamp": "2026-05-09T11:47:13.510621+00:00", "event": "login_failed", "user": "suyashkharee@gmail.com", "ip": "127.0.0.1", "reason": "bad_credentials"}
+{"timestamp": "2026-05-09T11:47:44.092790+00:00", "event": "login_success", "user": "suyashkhare", "ip": "127.0.0.1", "role": "user"}
+{"timestamp": "2026-05-09T11:48:05.878406+00:00", "event": "mfa_enabled", "user": "suyashkhare", "ip": "127.0.0.1"}
+{"timestamp": "2026-05-09T11:48:12.538251+00:00", "event": "logout", "user": "suyashkhare", "ip": "127.0.0.1"}
+{"timestamp": "2026-05-09T11:48:14.712243+00:00", "event": "mfa_challenge_issued", "user": "suyashkhare", "ip": "127.0.0.1"}
+{"timestamp": "2026-05-09T11:48:20.117842+00:00", "event": "mfa_failed", "user": "suyashkhare", "ip": "127.0.0.1"}
+{"timestamp": "2026-05-09T11:48:37.846863+00:00", "event": "login_success_mfa", "user": "suyashkhare", "ip": "127.0.0.1", "role": "user"}
+{"timestamp": "2026-05-09T11:48:45.885391+00:00", "event": "logout", "user": "suyashkhare", "ip": "127.0.0.1"}
+{"timestamp": "2026-05-09T11:49:03.460365+00:00", "event": "user_registered", "user": "suyashkhare1", "ip": "127.0.0.1", "role": "manager"}
+{"timestamp": "2026-05-09T11:49:18.412524+00:00", "event": "login_success", "user": "suyashkhare1", "ip": "127.0.0.1", "role": "manager"}
+{"timestamp": "2026-05-09T11:49:36.820904+00:00", "event": "mfa_enabled", "user": "suyashkhare1", "ip": "127.0.0.1"}
+{"timestamp": "2026-05-09T11:49:46.646380+00:00", "event": "logout", "user": "suyashkhare1", "ip": "127.0.0.1"}
+{"timestamp": "2026-05-09T11:49:48.849398+00:00", "event": "mfa_challenge_issued", "user": "suyashkhare1", "ip": "127.0.0.1"}
+{"timestamp": "2026-05-09T11:50:06.145946+00:00", "event": "login_success_mfa", "user": "suyashkhare1", "ip": "127.0.0.1", "role": "manager"}
+{"timestamp": "2026-05-09T11:50:21.104519+00:00", "event": "logout", "user": "suyashkhare1", "ip": "127.0.0.1"}
+{"timestamp": "2026-05-09T11:50:23.128361+00:00", "event": "mfa_challenge_issued", "user": "suyashkhare1", "ip": "127.0.0.1"}
+{"timestamp": "2026-05-09T11:50:51.285265+00:00", "event": "user_deleted", "user": "admin", "ip": "127.0.0.1", "target": "suyashkhare"}
+{"timestamp": "2026-05-09T11:51:03.058755+00:00", "event": "login_failed", "user": "suyashkhare", "ip": "127.0.0.1", "reason": "bad_credentials"}
+{"timestamp": "2026-05-09T12:25:05.045389+00:00", "event": "login_failed", "user": "suyashkhare", "ip": "127.0.0.1", "reason": "bad_credentials"}
+{"timestamp": "2026-05-09T12:25:08.495987+00:00", "event": "mfa_challenge_issued", "user": "suyashkhare1", "ip": "127.0.0.1"}
+{"timestamp": "2026-05-09T12:25:39.009173+00:00", "event": "login_success_mfa", "user": "suyashkhare1", "ip": "127.0.0.1", "role": "manager"}
+{"timestamp": "2026-05-09T12:29:44.859499+00:00", "event": "mfa_challenge_issued", "user": "suyashkhare1", "ip": "127.0.0.1"}
+{"timestamp": "2026-05-09T12:30:06.973992+00:00", "event": "login_success_mfa", "user": "suyashkhare1", "ip": "127.0.0.1", "role": "manager"}
+{"timestamp": "2026-05-09T12:30:40.832287+00:00", "event": "logout", "user": "suyashkhare1", "ip": "127.0.0.1"}
+{"timestamp": "2026-05-09T12:30:47.694587+00:00", "event": "login_success", "user": "admin", "ip": "127.0.0.1", "role": "admin"}
+{"timestamp": "2026-05-10T13:15:39.900322+00:00", "event": "login_success", "user": "admin", "ip": "127.0.0.1", "role": "admin"}
+{"timestamp": "2026-05-10T13:15:50.542232+00:00", "event": "logout", "user": "admin", "ip": "127.0.0.1"}

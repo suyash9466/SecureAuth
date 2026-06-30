@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecureAuth By Suyash Khare</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <!-- QR code generation (used for MFA setup) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+<!-- AUTH PAGE  (login / register / mfa)-->
+<div id="auth-page">
+  <div class="glow glow-top"></div>
+  <div class="glow glow-bottom"></div>
+
+  <div class="auth-box">
+
+    <div class="logo-wrap">
+      <div class="logo-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"
+             stroke="#60a5fa" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <div class="logo-text">SECURE<span>AUTH</span></div>
+      <div class="logo-sub">ZERO TRUST · JWT · MFA · RBAC</div>
+    </div>
+
+    <!-- Tabs -->
+    <div id="auth-tabs" class="tab-bar">
+      <button class="tab-btn active" onclick="showAuthMode('login')">Login</button>
+      <button class="tab-btn"        onclick="showAuthMode('register')">Register</button>
+    </div>
+
+    <!-- Alert area -->
+    <div id="auth-alert"></div>
+
+    <!-- Login form -->
+    <div id="login-form" class="card">
+      <div class="field">
+        <label>USERNAME</label>
+        <input type="text" id="l-user" placeholder="your_username" />
+      </div>
+      <div class="field">
+        <label>PASSWORD</label>
+        <input type="password" id="l-pass" placeholder="••••••••••" />
+      </div>
+      <button class="btn btn-primary btn-full" onclick="doLogin()">Sign In</button>
+    </div>
+
+    <!-- Register form -->
+    <div id="register-form" class="card hidden">
+      <div class="field">
+        <label>USERNAME</label>
+        <input type="text" id="r-user" placeholder="choose_username" />
+      </div>
+      <div class="field">
+        <label>EMAIL</label>
+        <input type="email" id="r-email" placeholder="you@example.com" />
+      </div>
+      <div class="field">
+        <label>PASSWORD</label>
+        <input type="password" id="r-pass"
+               placeholder="Min 10 chars · A-Z · a-z · digit · symbol" />
+      </div>
+      <div class="field">
+        <label>ROLE</label>
+        <select id="r-role">
+          <option value="user">User</option>
+          <option value="manager">Manager</option>
+        </select>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="doRegister()">
+        Create Account
+      </button>
+
+      <!-- MFA setup -->
+      <div id="mfa-reveal" class="hidden mfa-secret-box" style="margin-top:16px">
+        <p class="mfa-label"> ACCOUNT CREATED — save your MFA details</p>
+        <p class="mfa-hint">Scan this QR code with Google Authenticator or Authy:</p>
+        <div id="mfa-qr-canvas"
+             style="display:flex;justify-content:center;margin:14px 0;
+                    background:#e2e8f0;border-radius:8px;padding:12px;
+                    width:fit-content;margin-left:auto;margin-right:auto"></div>
+        <p class="mfa-hint" style="margin-top:8px">Or enter the key manually:</p>
+        <code id="mfa-secret-text"></code>
+        <p class="mfa-hint" style="margin-top:10px;color:#94a3b8;font-size:11px">
+          MFA is optional — you can also enable it later from your profile.
+          Once enabled, every login will require a code.
+        </p>
+        <button class="btn btn-primary btn-full" style="margin-top:12px"
+                onclick="afterRegisterLogin()">
+          Go to Login
+        </button>
+      </div>
+    </div>
+
+    <!-- MFA challenge form -->
+    <div id="mfa-form" class="card hidden">
+      <div class="card-title"> Two-Factor Auth</div>
+      <div class="card-sub">
+        Enter the 6-digit code from your authenticator app
+      </div>
+      <div class="field">
+        <label>TOTP CODE</label>
+        <input type="text" id="mfa-code" placeholder="000000" maxlength="6" />
+      </div>
+      <button class="btn btn-primary btn-full" onclick="doMfaVerify()">
+        Verify
+      </button>
+      <button class="btn btn-ghost btn-full" style="margin-top:8px"
+              onclick="showAuthMode('login')">← Back</button>
+    </div>
+
+  </div><!-- /.auth-box -->
+</div><!-- /#auth-page -->
+
+<!-- DASHBOARD -->
+<div id="app-shell" class="hidden">
+
+  <!-- Sidebar -->
+  <div id="sidebar">
+    <div class="sidebar-logo">SECURE<span>AUTH</span></div>
+    <nav id="sidebar-nav" class="sidebar-nav"></nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-name" id="sidebar-username"></div>
+        <div id="sidebar-badge"></div>
+      </div>
+      <button class="btn btn-danger btn-full" style="font-size:12px"
+              onclick="doLogout()">Sign Out</button>
+    </div>
+  </div>
+
+  <!-- Main content -->
+  <div id="main-content">
+    <div id="page-home"></div>
+    <div id="page-profile" class="hidden"></div>
+    <div id="page-reports" class="hidden"></div>
+    <div id="page-admin"   class="hidden"></div>
+    <div id="page-logs"    class="hidden"></div>
+  </div>
+
+</div>
+
+<script src="/static/js/api.js"></script>
+<script src="/static/js/auth.js"></script>
+<script src="/static/js/dashboard.js"></script>
+<script src="/static/js/pages.js"></script>
+<script src="/static/js/main.js"></script>
+</body>
+</html>
